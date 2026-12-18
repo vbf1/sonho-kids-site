@@ -333,9 +333,6 @@ function App() {
           <div className="eyebrow"><span className="eyebrow-dot"/> {settingValue(content, 'hero_eyebrow')}</div>
           <h1>{settingValue(content, 'hero_title')}</h1>
           <p>{settingValue(content, 'hero_description')}</p>
-          <div className="hero-actions">
-            <a className="button button-quiet" href={catalogMode ? "?catalogo=1" : "#brinquedos"}>{settingValue(content, 'hero_button')} <ArrowUpRight size={16}/></a>
-          </div>
           <div className="hero-points"><span><ShieldCheck/> Cuidado em cada detalhe</span><span><Heart/> Diversão com carinho</span></div>
         </div>
         <div className={heroImage ? "hero-visual hero-visual-photo" : "hero-visual"} aria-label={heroImage ? "Foto principal da Sonho Kids" : "Ilustração colorida de festa infantil"}>
