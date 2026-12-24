@@ -167,7 +167,7 @@ export const handler = async (event) => {
     if (action === 'register-image') {
       const item = body.item || {};
       if (!item.path || !item.category) throw new Error('Dados da imagem incompletos.');
-      if (String(item.path).startsWith('/') || String(item.path).includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(String(item.path))) {
+      if (String(item.path).startsWith('/') || String(item.path).includes('..') || !/^[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]{2,8}$/.test(String(item.path))) {
         throw new Error('Caminho de imagem inválido.');
       }
       item.category = cleanName(item.category);
@@ -245,7 +245,7 @@ export const handler = async (event) => {
       if (body.title !== undefined) item.title = String(body.title).slice(0, 120);
       if (body.path !== undefined) {
         const path = String(body.path);
-        if (path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
+        if (path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
         item.path = path;
       }
       if (body.category !== undefined) item.category = cleanName(body.category);
