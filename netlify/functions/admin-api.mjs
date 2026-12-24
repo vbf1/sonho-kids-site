@@ -46,7 +46,7 @@ async function githubGet(path) {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('GitHub: ' + response.status + ' ' + await response.text());
   const data = await response.json();
-  return { sha: data.sha, content: Buffer.from(data.content.replace(/\\n/g, ''), 'base64') };
+  return { sha: data.sha, content: Buffer.from(data.content.replace(/\s/g, ''), 'base64') };
 }
 async function githubPut(path, bytes, message, sha) {
   const url = 'https://api.github.com/repos/' + REPO + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
@@ -88,7 +88,7 @@ function clientContent(data) {
   return { settings, images: data.images || [] };
 }
 function cleanName(value) {
-  return String(value || 'foto').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 50) || 'foto';
+  return String(value || 'foto').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 50) || 'foto';
 }
 function decodeImage(body) {
   const raw = String(body.imageBase64 || '').replace(/^data:[^;]+;base64,/, '');
