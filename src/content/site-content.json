@@ -72,73 +72,85 @@
       "path": "hero/1793832838141-0p4l0.webp",
       "category": "hero",
       "title": "Imagem principal",
-      "sort_order": -1
+      "sort_order": -1,
+      "id": "legacy_01"
     },
     {
       "path": "cama-elastica/1793825298991-jbeac.jpg",
       "category": "cama-elastica",
       "title": "24836",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_02"
     },
     {
       "path": "cama-elastica/1793825299737-fmmck.jpg",
       "category": "cama-elastica",
       "title": "24837",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_03"
     },
     {
       "path": "algodao-doce/1793835005427-ipjsv.webp",
       "category": "algodao-doce",
       "title": "24839",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_04"
     },
     {
       "path": "eventos/1793837777568-l47mx.webp",
       "category": "eventos",
       "title": "20324",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_05"
     },
     {
       "path": "eventos/1793837779984-6xivj.webp",
       "category": "eventos",
       "title": "20323",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_06"
     },
     {
       "path": "eventos/1793837781154-3v9cx.webp",
       "category": "eventos",
       "title": "20337",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_07"
     },
     {
       "path": "eventos/1793842799308-8lrv4.webp",
       "category": "eventos",
       "title": "20320",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_08"
     },
     {
       "path": "piscina-bolinhas/1793842941436-s4x86.webp",
       "category": "piscina-bolinhas",
       "title": "24846",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_09"
     },
     {
       "path": "maquina-pipoca/1793842998626-pli3z.webp",
       "category": "maquina-pipoca",
       "title": "24838",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_10"
     },
     {
       "path": "eventos/1794871241172-sosbr.webp",
       "category": "eventos",
       "title": "38536",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_11"
     },
     {
       "path": "eventos/1794871798744-kh5wp.webp",
       "category": "eventos",
       "title": "38548",
-      "sort_order": 0
+      "sort_order": 0,
+      "id": "legacy_12"
     }
   ]
 }
