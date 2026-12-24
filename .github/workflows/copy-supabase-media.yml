@@ -1,5 +1,7 @@
 name: Copy Sonho Kids media from Supabase
 
+# Triggered from the migration branch; copies assets without changing the live site.
+
 on:
   push:
     branches:
