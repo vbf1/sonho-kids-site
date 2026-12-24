@@ -157,6 +157,36 @@ export const handler = async (event) => {
       await writeContent(data, 'content: update site settings');
       return json(200, { ok: true });
     }
+    if (action === 'store-image') {
+      const path = String(body.path || '');
+      if (!path || path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
+      const bytes = decodeImage(body);
+      await githubPut('public/site-media/' + path, bytes, 'assets: upload ' + path);
+      return json(200, { data: { path } });
+    }
+    if (action === 'register-image') {
+      const item = body.item || {};
+      if (!item.path || !item.category) throw new Error('Dados da imagem incompletos.');
+      if (!data.images.some((entry) => entry.path === item.path)) {
+        item.id = item.id || 'img_' + Date.now() + '_' + crypto.randomBytes(3).toString('hex');
+        data.images.push(item);
+        await writeContent(data, 'content: register image ' + (item.title || 'photo'));
+      }
+      return json(200, { data: { id: item.id }, error: null });
+    }
+    if (action === 'remove-image-records') {
+      const ids = new Set((body.ids || []).map(String));
+      data.images = (data.images || []).filter((entry) => !ids.has(String(entry.id)));
+      await writeContent(data, 'content: remove image records');
+      return json(200, { data: null, error: null });
+    }
+    if (action === 'delete-files') {
+      for (const path of (body.paths || [])) {
+        if (String(path).includes('..') || String(path).startsWith('/')) throw new Error('Caminho de arquivo inválido.');
+        await githubDelete('public/site-media/' + path, 'assets: delete ' + path);
+      }
+      return json(200, { data: null, error: null });
+    }
     if (action === 'upload-image') {
       const result = await uploadImage(body, data, 'add');
       return json(200, { ok: true, ...result });
@@ -194,6 +224,7 @@ export const handler = async (event) => {
       const item = data.images.find((entry) => String(entry.id) === String(body.id));
       if (!item) throw new Error('Imagem não encontrada.');
       if (body.title !== undefined) item.title = String(body.title).slice(0, 120);
+      if (body.path !== undefined) item.path = String(body.path);
       if (body.sort_order !== undefined) item.sort_order = Number(body.sort_order) || 0;
       await writeContent(data, 'content: update image details');
       return json(200, { ok: true, images: data.images });
