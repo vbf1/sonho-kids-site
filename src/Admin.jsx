@@ -287,7 +287,7 @@ export default function Admin() {
     if (!logoFile) return;
     setBusy(true); setError(''); setNotice('');
     try {
-      if (!logoFile.type.startsWith('image/') || logoFile.size > 8 * 1024 * 1024) throw new Error('Escolha uma imagem de até 8 MB.');
+      if (!logoFile.type.startsWith('image/') || logoFile.size > 4 * 1024 * 1024) throw new Error('Escolha uma imagem de até 4 MB para a logo.');
       const payload = await fileToPayload(logoFile);
       const result = await adminApi('upload-logo', payload, session);
       setLogoPath(result.path); setLogoPreview(mediaUrl(result.path)); setLogoFile(null);
