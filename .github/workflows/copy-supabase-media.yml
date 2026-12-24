@@ -1,0 +1,58 @@
+name: Copy Sonho Kids media from Supabase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy-media:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: migration/static-site-content
+          persist-credentials: true
+
+      - name: Download original public media
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://odnvspjizoufclhtzxuh.supabase.co/storage/v1/object/public/site-media"
+          mkdir -p public/site-media/{hero,branding,cama-elastica,algodao-doce,eventos,piscina-bolinhas,maquina-pipoca}
+          files=(
+            "hero/1793832838141-0p4l0.webp"
+            "branding/logo-1793834958916.png"
+            "cama-elastica/1793825298991-jbeac.jpg"
+            "cama-elastica/1793825299737-fmmck.jpg"
+            "algodao-doce/1793835005427-ipjsv.webp"
+            "eventos/1793837777568-l47mx.webp"
+            "eventos/1793837779984-6xivj.webp"
+            "eventos/1793837781154-3v9cx.webp"
+            "eventos/1793842799308-8lrv4.webp"
+            "eventos/1794871241172-sosbr.webp"
+            "eventos/1794871798744-kh5wp.webp"
+            "piscina-bolinhas/1793842941436-s4x86.webp"
+            "maquina-pipoca/1793842998626-pli3z.webp"
+          )
+          for file in "${files[@]}"; do
+            echo "Downloading $file"
+            curl --fail --location --retry 3 --silent --show-error "$BASE/$file" -o "public/site-media/$file"
+            test -s "public/site-media/$file"
+          done
+
+      - name: Commit downloaded media to migration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/site-media
+          if git diff --cached --quiet; then
+            echo "No media changes to commit."
+          else
+            git commit -m "assets: copy original Sonho Kids media from Supabase"
+            git push origin HEAD:migration/static-site-content
+          fi
