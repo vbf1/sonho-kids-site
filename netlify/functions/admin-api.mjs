@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'vbf1/sonho-kids-site';
 const BRANCH = process.env.GITHUB_BRANCH || 'migration/static-site-content';
-const CONTENT_PATH = 'src/content/site-content.json';
+const CONTENT_PATH = 'public/site-content.json';
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 const json = (statusCode, body, extra = {}) => ({
