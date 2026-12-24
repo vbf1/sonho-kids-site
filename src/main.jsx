@@ -32,7 +32,7 @@ const defaultContent = {
 };
 const settingValue = (content, key) => content[key] || defaultContent[key];
 
-const SITE_CACHE_KEY = 'sonho-kids-site-content-v1';
+const SITE_CACHE_KEY = 'sonho-kids-site-content-v2';
 const readSiteCache = () => {
   try {
     const cached = JSON.parse(localStorage.getItem(SITE_CACHE_KEY) || 'null');
