@@ -1,6 +1,4 @@
 name: Verify static migration
-# Build check includes the public static site and admin API.
-# Re-run after correcting the route expression.
 on:
   push:
     branches: [migration/static-site-content]
@@ -26,13 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - name: Regenerate lockfile and build
-        run: |
-          npm install --package-lock-only --ignore-scripts
-          npm ci
-          npm run build
-      - name: Commit lockfile when changed
+      - name: Regenerate lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Commit synchronized lockfile
         run: |
           if ! git diff --quiet -- package-lock.json; then
             git config user.name "github-actions[bot]"
@@ -41,3 +35,8 @@ jobs:
             git commit -m "chore: synchronize npm lockfile after static migration"
             git push origin HEAD:migration/static-site-content
           fi
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+          node --check netlify/functions/admin-api.mjs
