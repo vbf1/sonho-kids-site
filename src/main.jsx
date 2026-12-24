@@ -148,7 +148,7 @@ function App() {
     budgetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   useEffect(() => {
-    if (window.location.pathname.replace(/\\/+$/, '').endsWith('/admin') || window.location.hash === '#/admin') return;
+    if (window.location.pathname.replace(/\/+$/, '').endsWith('/admin') || window.location.hash === '#/admin') return;
     let active = true;
     const loadPublishedSite = async () => {
       try {
