@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Instagram, ArrowUp, ArrowUpRight, ShieldCheck, PartyPopper, Heart, CheckCircle2, Menu, X } from 'lucide-react';
 import './styles.css';
 import Admin from './Admin';
-import { supabase, mediaUrl } from './supabaseClient';
+import { mediaUrl } from './adminApi';
 
 const defaultContent = {
   "whatsapp_phone": "5531999857343",
@@ -148,19 +148,17 @@ function App() {
     budgetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   useEffect(() => {
-    if (window.location.pathname.replace(/\/+$/, '').endsWith('/admin') || window.location.hash === '#/admin') return;
+    if (window.location.pathname.replace(/\\/+$/, '').endsWith('/admin') || window.location.hash === '#/admin') return;
     let active = true;
     const loadPublishedSite = async () => {
       try {
-        const [imageResult, settingResult] = await Promise.all([
-          supabase.from('site_images').select('id,path,category,title,sort_order,created_at').order('sort_order').order('created_at', { ascending: false }),
-          supabase.from('site_settings').select('key,value')
-        ]);
+        const response = await fetch('/site-content.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Não foi possível carregar o conteúdo estático.');
+        const published = await response.json();
         if (!active) return;
-        const publishedImages = imageResult.error ? [] : (imageResult.data || []);
-        const settings = settingResult.error
-          ? {}
-          : Object.fromEntries((settingResult.data || []).map((item) => [item.key, item.value]));
+        const settings = { ...(published.settings || {}) };
+        if (Array.isArray(settings.catalog_items)) settings.catalog_items = JSON.stringify(settings.catalog_items);
+        const publishedImages = published.images || [];
         const nextContent = { ...defaultContent, ...settings };
         const nextLogoUrl = settings.logo_path ? mediaUrl(settings.logo_path) : '';
         setImages(publishedImages);
@@ -182,25 +180,6 @@ function App() {
     loadPublishedSite();
     return () => { active = false; };
   }, []);
-  useEffect(() => {
-    if (!previewPhoto) {
-      if (photoTriggerRef.current?.isConnected) photoTriggerRef.current.focus();
-      return;
-    }
-    const closeButton = document.querySelector('.photo-lightbox-close');
-    closeButton?.focus();
-    const handleDialogKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closePhotoPreview();
-      } else if (event.key === 'Tab') {
-        event.preventDefault();
-        closeButton?.focus();
-      }
-    };
-    document.addEventListener('keydown', handleDialogKeyDown);
-    return () => document.removeEventListener('keydown', handleDialogKeyDown);
-  }, [previewPhoto]);
   useEffect(() => {
     if (logoUrl) applyLogoPalette(logoUrl);
   }, [logoUrl]);
