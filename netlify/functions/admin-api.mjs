@@ -136,6 +136,7 @@ export const handler = async (event) => {
       return json(200, clientContent(await readContent()), { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' });
     }
     if (action === 'login') {
+      if (!process.env.SESSION_SECRET) return json(503, { error: 'Painel ainda não configurado: falta SESSION_SECRET no Netlify.' });
       const expected = process.env.ADMIN_PASSWORD;
       if (!expected) return json(503, { error: 'Painel ainda não configurado: falta ADMIN_PASSWORD no Netlify.' });
       const supplied = String(body.password || '');
