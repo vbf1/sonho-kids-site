@@ -1,0 +1,144 @@
+{
+  "settings": {
+    "about_description": "Acreditamos que as melhores lembranças nascem de momentos simples: brincar, sorrir e estar junto. Por isso, cuidamos de cada detalhe para sua comemoração ter aquele gostinho especial.",
+    "about_eyebrow": "SOBRE A SONHO KIDS",
+    "about_title": "Mais do que alugar brinquedos, queremos fazer parte da sua alegria.",
+    "catalog_display_mode": "catalog",
+    "catalog_items": [
+      {
+        "id": "cama-elastica",
+        "name": "Cama elástica",
+        "detail": "Pulos, energia e muita diversão para a criançada.",
+        "kind": "BRINQUEDO",
+        "emoji": "🤸",
+        "color": "pink",
+        "visualLabel": "ENERGIA E MOVIMENTO",
+        "active": true
+      },
+      {
+        "id": "piscina-bolinhas",
+        "name": "Piscina de bolinhas",
+        "detail": "Um espaço colorido para brincar e se divertir.",
+        "kind": "BRINQUEDO",
+        "emoji": "🟡",
+        "color": "blue",
+        "visualLabel": "UM MAR DE CORES",
+        "active": true
+      },
+      {
+        "id": "maquina-pipoca",
+        "name": "Máquina de pipoca",
+        "detail": "O cheirinho e o sabor que combinam com festa.",
+        "kind": "MÁQUINA",
+        "emoji": "🍿",
+        "color": "yellow",
+        "visualLabel": "SABOR DE FESTA",
+        "active": true
+      },
+      {
+        "id": "algodao-doce",
+        "name": "Máquina de algodão-doce",
+        "detail": "Um toque doce e especial para seu evento.",
+        "kind": "MÁQUINA",
+        "emoji": "🍭",
+        "color": "purple",
+        "visualLabel": "UM TOQUE DE DOÇURA",
+        "active": true
+      }
+    ],
+    "contact_description": "Conheça nossos produtos e acompanhe as novidades da Sonho Kids.",
+    "contact_eyebrow": "VAMOS FAZER SUA FESTA ACONTECER?",
+    "contact_title": "O próximo sorriso pode ser da sua festa!",
+    "footer_text": "Levando diversão e criando memórias felizes. 💛",
+    "hero_button": "Conheça as opções",
+    "hero_description": "Brinquedos e máquinas para deixar sua comemoração ainda mais especial. A Sonho Kids leva a diversão até você!",
+    "hero_eyebrow": "ALEGRIA QUE VIRA MEMÓRIA",
+    "hero_title": "Uma festa cheia de cor, sorrisos e diversão!",
+    "instagram_url": "https://www.instagram.com/sonhokidsbrinquedos/",
+    "logo_path": "branding/logo-1793834958916.png",
+    "toy_1_detail": "Pulos, energia e muita diversão para a criançada.",
+    "toy_1_name": "Cama elástica",
+    "toy_2_detail": "Um espaço colorido para brincar e se divertir.",
+    "toy_2_name": "Piscina de bolinhas",
+    "toy_3_detail": "O cheirinho e o sabor que combinam com festa.",
+    "toy_3_name": "Máquina de pipoca",
+    "toy_4_detail": "Um toque doce e especial para seu evento.",
+    "toy_4_name": "Máquina de algodão-doce",
+    "whatsapp_message": "Olá! Tenho interesse nos produtos da Sonho Kids Brinquedos. Gostaria de receber informações e fazer um orçamento para meu evento.",
+    "whatsapp_phone": "5531999857343"
+  },
+  "images": [
+    {
+      "path": "hero/1793832838141-0p4l0.webp",
+      "category": "hero",
+      "title": "Imagem principal",
+      "sort_order": -1
+    },
+    {
+      "path": "cama-elastica/1793825298991-jbeac.jpg",
+      "category": "cama-elastica",
+      "title": "24836",
+      "sort_order": 0
+    },
+    {
+      "path": "cama-elastica/1793825299737-fmmck.jpg",
+      "category": "cama-elastica",
+      "title": "24837",
+      "sort_order": 0
+    },
+    {
+      "path": "algodao-doce/1793835005427-ipjsv.webp",
+      "category": "algodao-doce",
+      "title": "24839",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1793837777568-l47mx.webp",
+      "category": "eventos",
+      "title": "20324",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1793837779984-6xivj.webp",
+      "category": "eventos",
+      "title": "20323",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1793837781154-3v9cx.webp",
+      "category": "eventos",
+      "title": "20337",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1793842799308-8lrv4.webp",
+      "category": "eventos",
+      "title": "20320",
+      "sort_order": 0
+    },
+    {
+      "path": "piscina-bolinhas/1793842941436-s4x86.webp",
+      "category": "piscina-bolinhas",
+      "title": "24846",
+      "sort_order": 0
+    },
+    {
+      "path": "maquina-pipoca/1793842998626-pli3z.webp",
+      "category": "maquina-pipoca",
+      "title": "24838",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1794871241172-sosbr.webp",
+      "category": "eventos",
+      "title": "38536",
+      "sort_order": 0
+    },
+    {
+      "path": "eventos/1794871798744-kh5wp.webp",
+      "category": "eventos",
+      "title": "38548",
+      "sort_order": 0
+    }
+  ]
+}
