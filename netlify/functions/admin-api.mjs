@@ -159,7 +159,7 @@ export const handler = async (event) => {
     }
     if (action === 'store-image') {
       const path = String(body.path || '');
-      if (!path || path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
+      if (!path || path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
       const bytes = decodeImage(body);
       await githubPut('public/site-media/' + path, bytes, 'assets: upload ' + path);
       return json(200, { data: { path } });
