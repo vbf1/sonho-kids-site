@@ -181,6 +181,25 @@ function App() {
     return () => { active = false; };
   }, []);
   useEffect(() => {
+    if (!previewPhoto) {
+      if (photoTriggerRef.current?.isConnected) photoTriggerRef.current.focus();
+      return;
+    }
+    const closeButton = document.querySelector('.photo-lightbox-close');
+    closeButton?.focus();
+    const handleDialogKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closePhotoPreview();
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButton?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleDialogKeyDown);
+    return () => document.removeEventListener('keydown', handleDialogKeyDown);
+  }, [previewPhoto]);
+  useEffect(() => {
     if (logoUrl) applyLogoPalette(logoUrl);
   }, [logoUrl]);
   useEffect(() => {
