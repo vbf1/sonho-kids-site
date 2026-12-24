@@ -127,7 +127,7 @@ async function uploadImage(body, data, mode) {
   return { path, item, images };
 }
 
-export default async (event) => {
+export const handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' }, body: '' };
   try {
     const body = event.body ? JSON.parse(event.body) : {};
