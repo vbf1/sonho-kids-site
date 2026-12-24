@@ -6,7 +6,7 @@ A página pública lê o conteúdo de `public/site-content.json` e as imagens em
 
 Em **Site configuration → Environment variables**, cadastre:
 
-- `GITHUB_TOKEN`: token Fine-grained do GitHub com acesso somente ao repositório `vbf1/sonho-kids-site) e permissão **Contents: Read and write**.
+- `GITHUB_TOKEN`: token Fine-grained do GitHub com acesso somente ao repositório `vbf1/sonho-kids-site` e permissão **Contents: Read and write**.
 - `GITHUB_REPOSITORY`: `vbf1/sonho-kids-site`.
 - `GITHUB_BRANCH`: `migration/static-site-content` durante os testes; depois da migração validada, alterar para `main`.
 - `ADMIN_PASSWORD`: uma senha forte e exclusiva para o painel.
