@@ -167,6 +167,25 @@ export const handler = async (event) => {
     if (action === 'register-image') {
       const item = body.item || {};
       if (!item.path || !item.category) throw new Error('Dados da imagem incompletos.');
+      if (String(item.path).startsWith('/') || String(item.path).includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(String(item.path))) {
+        throw new Error('Caminho de imagem inválido.');
+      }
+      item.category = cleanName(item.category);
+      if (item.category === 'hero') {
+        const existingHero = data.images.find((entry) => entry.category === 'hero');
+        if (existingHero) {
+          const oldPath = existingHero.path;
+          existingHero.path = item.path;
+          existingHero.title = String(item.title || 'Imagem principal').slice(0, 120);
+          existingHero.sort_order = Number(item.sort_order ?? -1);
+          await writeContent(data, 'content: replace hero image');
+          if (oldPath && oldPath !== item.path) {
+            try { await githubDelete('public/site-media/' + oldPath, 'assets: remove previous hero image'); }
+            catch (error) { console.warn('Não foi possível remover a imagem principal anterior:', error); }
+          }
+          return json(200, { data: { id: existingHero.id }, error: null });
+        }
+      }
       if (!data.images.some((entry) => entry.path === item.path)) {
         item.id = item.id || 'img_' + Date.now() + '_' + crypto.randomBytes(3).toString('hex');
         data.images.push(item);
@@ -224,7 +243,12 @@ export const handler = async (event) => {
       const item = data.images.find((entry) => String(entry.id) === String(body.id));
       if (!item) throw new Error('Imagem não encontrada.');
       if (body.title !== undefined) item.title = String(body.title).slice(0, 120);
-      if (body.path !== undefined) item.path = String(body.path);
+      if (body.path !== undefined) {
+        const path = String(body.path);
+        if (path.startsWith('/') || path.includes('..') || !/^[a-zA-Z0-9_/-]+\\.[a-zA-Z0-9]{2,8}$/.test(path)) throw new Error('Caminho de imagem inválido.');
+        item.path = path;
+      }
+      if (body.category !== undefined) item.category = cleanName(body.category);
       if (body.sort_order !== undefined) item.sort_order = Number(body.sort_order) || 0;
       await writeContent(data, 'content: update image details');
       return json(200, { ok: true, images: data.images });
