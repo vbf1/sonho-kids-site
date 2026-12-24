@@ -1,5 +1,6 @@
 name: Verify static migration
 # Build check includes the public static site and admin API.
+# Re-run after correcting the route expression.
 on:
   push:
     branches: [migration/static-site-content]
